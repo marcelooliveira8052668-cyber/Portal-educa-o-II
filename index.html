@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal da Educação – Aprenda Tudo, em Todo Lugar!</title>
+  <meta name="description" content="A maior plataforma educacional gratuita do Brasil. Videoaulas, exercícios e provas para todas as séries do Ensino Fundamental ao ENEM.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-orb orb1"></div>
+      <div class="hero-orb orb2"></div>
+      <div class="hero-orb orb3"></div>
+      <div class="hero-dots"></div>
+    </div>
+    <div class="container hero-inner">
+      <div class="hero-content animate-fade-up">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i> Plataforma #1 em educação gratuita do Brasil
+        </div>
+        <h1>Aprenda <span class="hero-highlight">Tudo</span>,<br>em <span class="hero-highlight-red">Todo Lugar!</span></h1>
+        <p>Videoaulas, exercícios e provas para todas as séries — do Ensino Fundamental ao ENEM. Totalmente gratuito e acessível.</p>
+
+        <!-- Search Bar -->
+        <div class="hero-search">
+          <div class="hero-search-input">
+            <i class="fas fa-search"></i>
+            <input type="text" id="hero-search" placeholder="Busque qualquer matéria, série ou conteúdo..." autocomplete="off">
+            <button class="hero-search-btn">Buscar</button>
+          </div>
+          <div class="hero-search-tags">
+            <span>Popular:</span>
+            <a href="materias.html#matematica">Matemática</a>
+            <a href="enem.html">ENEM 2025</a>
+            <a href="materias.html#portugues">Redação</a>
+            <a href="materias.html#fisica">Física</a>
+            <a href="english.html">Inglês</a>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="series.html" class="btn btn-red btn-lg">
+            <i class="fas fa-play-circle"></i> Começar a Estudar
+          </a>
+          <a href="videoaulas.html" class="btn btn-outline-white btn-lg">
+            <i class="fas fa-video"></i> Ver Videoaulas
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-fade-up delay-2">
+        <div class="hero-card-float card1">
+          <i class="fas fa-calculator" style="color:var(--math-color)"></i>
+          <span>Matemática</span>
+          <small>1.200 aulas</small>
+        </div>
+        <div class="hero-card-float card2">
+          <i class="fas fa-flask" style="color:var(--chemistry-color)"></i>
+          <span>Química</span>
+          <small>850 exercícios</small>
+        </div>
+        <div class="hero-card-float card3">
+          <i class="fas fa-trophy" style="color:#F39C12"></i>
+          <span>ENEM 2025</span>
+          <small>Simulados</small>
+        </div>
+        <div class="hero-main-visual">
+          <div class="hero-visual-circle">
+            <div class="graduation-icon">🎓</div>
+            <div class="visual-ring ring1"></div>
+            <div class="visual-ring ring2"></div>
+            <div class="visual-ring ring3"></div>
+          </div>
+        </div>
+        <div class="hero-card-float card4">
+          <i class="fas fa-dna" style="color:var(--biology-color)"></i>
+          <span>Biologia</span>
+          <small>960 aulas</small>
+        </div>
+        <div class="hero-card-float card5">
+          <i class="fas fa-language" style="color:var(--english-color)"></i>
+          <span>Inglês</span>
+          <small>720 exercícios</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS ==================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#003087,#0057D8)">
+            <i class="fas fa-video"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number" data-counter="5800" data-suffix="+">0</span>
+            <span class="stat-label">Videoaulas</span>
+          </div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.1s">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#D10000,#ff3333)">
+            <i class="fas fa-pencil-alt"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number" data-counter="12000" data-suffix="+">0</span>
+            <span class="stat-label">Exercícios</span>
+          </div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.2s">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#1ABC9C,#27AE60)">
+            <i class="fas fa-file-alt"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number" data-counter="650" data-suffix="+">0</span>
+            <span class="stat-label">Provas</span>
+          </div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.3s">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#F39C12,#E67E22)">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number" data-counter="480000" data-suffix="+">0</span>
+            <span class="stat-label">Alunos</span>
+          </div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.4s">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#9B59B6,#8E44AD)">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <div class="stat-content">
+            <span class="stat-number" data-counter="13">0</span>
+            <span class="stat-label">Matérias</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SÉRIES ==================== -->
+  <section class="section series-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">📚 Níveis de Ensino</div>
+        <h2>Escolha sua <span>Série</span></h2>
+        <p>Conteúdo organizado especificamente para cada nível de ensino, do 1º ano do Fundamental ao ENEM.</p>
+      </div>
+      <div class="series-grid">
+        <a href="series.html#fundamental1" class="series-card reveal" style="--card-color:#0057D8">
+          <div class="series-card-bg"></div>
+          <div class="series-card-icon">⭐</div>
+          <div class="series-card-content">
+            <h3>Ensino Fundamental I</h3>
+            <p>1º ao 5º Ano</p>
+            <div class="series-card-stats">
+              <span><i class="fas fa-video"></i> 820 aulas</span>
+              <span><i class="fas fa-pencil-alt"></i> 2.400 exercícios</span>
+            </div>
+            <span class="series-card-btn">Explorar <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="series.html#fundamental2" class="series-card reveal" style="--card-color:#003087; transition-delay:0.1s">
+          <div class="series-card-bg"></div>
+          <div class="series-card-icon">📖</div>
+          <div class="series-card-content">
+            <h3>Ensino Fundamental II</h3>
+            <p>6º ao 9º Ano</p>
+            <div class="series-card-stats">
+              <span><i class="fas fa-video"></i> 1.240 aulas</span>
+              <span><i class="fas fa-pencil-alt"></i> 3.600 exercícios</span>
+            </div>
+            <span class="series-card-btn">Explorar <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="series.html#medio" class="series-card reveal" style="--card-color:#D10000; transition-delay:0.2s">
+          <div class="series-card-bg"></div>
+          <div class="series-card-icon">🎓</div>
+          <div class="series-card-content">
+            <h3>Ensino Médio</h3>
+            <p>1º ao 3º Ano</p>
+            <div class="series-card-stats">
+              <span><i class="fas fa-video"></i> 1.980 aulas</span>
+              <span><i class="fas fa-pencil-alt"></i> 4.800 exercícios</span>
+            </div>
+            <span class="series-card-btn">Explorar <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a href="enem.html" class="series-card enem-card reveal" style="transition-delay:0.3s">
+          <div class="series-card-bg"></div>
+          <div class="series-card-icon">🏆</div>
+          <div class="series-card-content">
+            <h3>ENEM</h3>
+            <p>Preparatório Completo</p>
+            <div class="series-card-stats">
+              <span><i class="fas fa-video"></i> 1.760 aulas</span>
+              <span><i class="fas fa-clipboard-list"></i> 120 simulados</span>
+            </div>
+            <span class="series-card-btn">Explorar <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MATÉRIAS ==================== -->
+  <section class="section subjects-section" style="background:var(--gray-100)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">📝 Conteúdo Completo</div>
+        <h2>Todas as <span>Matérias</span></h2>
+        <p>13 matérias com conteúdo completo para todas as séries. Cada disciplina com videoaulas, exercícios e provas.</p>
+      </div>
+      <div class="subjects-grid">
+        <a href="materias.html#matematica" class="subject-card reveal" data-tooltip="1.200+ aulas de Matemática">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#FF6B35,#ff8f5e)">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Matemática</h4>
+            <span>1.200 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#portugues" class="subject-card reveal" style="transition-delay:0.05s" data-tooltip="1.080+ aulas de Português">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#2ECC71,#27ae60)">
+            <i class="fas fa-book-open"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Língua Portuguesa</h4>
+            <span>1.080 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+
+
+
+        <a href="materias.html#historia" class="subject-card reveal" data-tooltip="História do Brasil e Geral">
+  
+  <div class="subject-icon" style="background:linear-gradient(135deg,#8B4513,#a0522d)">
+    <i class="fas fa-landmark"></i>
+  </div>
+
+  <div class="subject-info">
+    <h4>História</h4>
+    <span>Brasil • Mundo • ENEM</span>
+  </div>
+
+  <i class="fas fa-arrow-right subject-arrow"></i>
+
+</a>
+
+
+        <a href="materias.html#geografia" class="subject-card reveal" style="transition-delay:0.15s" data-tooltip="680+ aulas de Geografia">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#27AE60,#1e8449)">
+            <i class="fas fa-globe-americas"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Geografia</h4>
+            <span>680 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#ciencias" class="subject-card reveal" style="transition-delay:0.2s" data-tooltip="540+ aulas de Ciências">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#3498DB,#2980b9)">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Ciências</h4>
+            <span>540 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#fisica" class="subject-card reveal" style="transition-delay:0.25s" data-tooltip="860+ aulas de Física">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#9B59B6,#8e44ad)">
+            <i class="fas fa-atom"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Física</h4>
+            <span>860 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#quimica" class="subject-card reveal" style="transition-delay:0.3s" data-tooltip="780+ aulas de Química">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#E74C3C,#c0392b)">
+            <i class="fas fa-vial"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Química</h4>
+            <span>780 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#biologia" class="subject-card reveal" style="transition-delay:0.35s" data-tooltip="960+ aulas de Biologia">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#1ABC9C,#16a085)">
+            <i class="fas fa-dna"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Biologia</h4>
+            <span>960 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#ingles" class="subject-card reveal" style="transition-delay:0.4s" data-tooltip="720+ aulas de Inglês">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#F39C12,#e67e22)">
+            <i class="fas fa-language"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Inglês</h4>
+            <span>720 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#artes" class="subject-card reveal" style="transition-delay:0.45s" data-tooltip="320+ aulas de Artes">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#E91E8C,#c41672)">
+            <i class="fas fa-palette"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Artes</h4>
+            <span>320 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#ed-fisica" class="subject-card reveal" style="transition-delay:0.5s" data-tooltip="280+ aulas de Ed. Física">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#FF5722,#e64a19)">
+            <i class="fas fa-running"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Educação Física</h4>
+            <span>280 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#filosofia" class="subject-card reveal" style="transition-delay:0.55s" data-tooltip="340+ aulas de Filosofia">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#607D8B,#546e7a)">
+            <i class="fas fa-brain"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Filosofia</h4>
+            <span>340 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+        <a href="materias.html#sociologia" class="subject-card reveal" style="transition-delay:0.6s" data-tooltip="310+ aulas de Sociologia">
+          <div class="subject-icon" style="background:linear-gradient(135deg,#795548,#6d4c41)">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="subject-info">
+            <h4>Sociologia</h4>
+            <span>310 aulas</span>
+          </div>
+          <i class="fas fa-arrow-right subject-arrow"></i>
+        </a>
+      </div>
+      <div class="text-center mt-xl">
+        <a href="materias.html" class="btn btn-primary btn-lg">Ver Todas as Matérias <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURED VIDEOS ==================== -->
+  <section class="section videos-featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">🎬 Videoaulas</div>
+        <h2>Aulas em <span>Destaque</span></h2>
+        <p>As videoaulas mais assistidas da semana, selecionadas pelos nossos professores.</p>
+      </div>
+      <div class="videos-grid">
+        <div class="video-card reveal">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#FF6B35,#ff8f5e)">
+            <div class="video-play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">18:42</div>
+            <div class="video-subject-tag" style="background:#FF6B35">Matemática</div>
+          </div>
+          <div class="video-info">
+            <h4>Equações do 2º Grau – Fórmula de Bhaskara</h4>
+            <div class="video-meta">
+              <span><i class="fas fa-layer-group"></i> 9º Ano / 1º EM</span>
+              <span><i class="fas fa-eye"></i> 124k views</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card reveal" style="transition-delay:0.1s">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#2ECC71,#27ae60)">
+            <div class="video-play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">22:15</div>
+            <div class="video-subject-tag" style="background:#2ECC71">Português</div>
+          </div>
+          <div class="video-info">
+            <h4>Figuras de Linguagem – Metáfora e Metonímia</h4>
+            <div class="video-meta">
+              <span><i class="fas fa-layer-group"></i> Ensino Médio</span>
+              <span><i class="fas fa-eye"></i> 98k views</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card reveal" style="transition-delay:0.2s">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#9B59B6,#8e44ad)">
+            <div class="video-play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">31:07</div>
+            <div class="video-subject-tag" style="background:#9B59B6">Física</div>
+          </div>
+          <div class="video-info">
+            <h4>Leis de Newton – Completo com Exercícios</h4>
+            <div class="video-meta">
+              <span><i class="fas fa-layer-group"></i> 1º Ano EM</span>
+              <span><i class="fas fa-eye"></i> 211k views</span>
+            </div>
+          </div>
+        </div>
+        <div class="video-card reveal" style="transition-delay:0.3s">
+          <div class="video-thumb" style="background:linear-gradient(135deg,#1ABC9C,#16a085)">
+            <div class="video-play-btn"><i class="fas fa-play"></i></div>
+            <div class="video-duration">25:33</div>
+            <div class="video-subject-tag" style="background:#1ABC9C">Biologia</div>
+          </div>
+          <div class="video-info">
+            <h4>Fotossíntese – Mecanismos e Equações</h4>
+            <div class="video-meta">
+              <span><i class="fas fa-layer-group"></i> 2º Ano EM</span>
+              <span><i class="fas fa-eye"></i> 87k views</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-xl">
+        <a href="videoaulas.html" class="btn btn-outline btn-lg">Ver Todas as Videoaulas <i class="fas fa-play-circle"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section class="section how-section" style="background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-medium) 100%)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow" style="background:rgba(255,255,255,0.15);color:white">✨ Como Funciona</div>
+        <h2 style="color:white">Simples assim, em <span style="color:#80b3ff">3 Passos</span></h2>
+        <p style="color:rgba(255,255,255,0.8)">Comece a estudar agora mesmo sem precisar fazer login. É 100% gratuito!</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-step reveal">
+          <div class="how-step-num">01</div>
+          <div class="how-step-icon"><i class="fas fa-search"></i></div>
+          <h3>Escolha o Conteúdo</h3>
+          <p>Selecione sua série, matéria ou busque diretamente o tema que precisa estudar.</p>
+        </div>
+        <div class="how-arrow reveal">→</div>
+        <div class="how-step reveal" style="transition-delay:0.15s">
+          <div class="how-step-num">02</div>
+          <div class="how-step-icon"><i class="fas fa-play-circle"></i></div>
+          <h3>Assista e Aprenda</h3>
+          <p>Videoaulas claras e objetivas com professores experientes. Assista quantas vezes quiser.</p>
+        </div>
+        <div class="how-arrow reveal">→</div>
+        <div class="how-step reveal" style="transition-delay:0.3s">
+          <div class="how-step-num">03</div>
+          <div class="how-step-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>Pratique e Evolua</h3>
+          <p>Resolva exercícios, faça simulados e acompanhe sua evolução com feedback imediato.</p>
+        </div>
+      </div>
+      <div class="text-center mt-xl">
+        <a href="login.html#cadastro" class="btn btn-red btn-lg">
+          <i class="fas fa-user-plus"></i> Criar Conta Gratuita
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ENEM BANNER ==================== -->
+  <section class="section enem-banner-section">
+    <div class="container">
+      <div class="enem-banner reveal">
+        <div class="enem-banner-content">
+          <div class="enem-badge">🏆 ENEM 2025</div>
+          <h2>Prepare-se para o <strong>ENEM</strong> com o melhor material do Brasil!</h2>
+          <p>Simulados, videoaulas por área de conhecimento, técnicas de redação e muito mais. Tudo organizado para você arrasar!</p>
+          <div class="enem-banner-btns">
+            <a href="enem.html" class="btn btn-red btn-lg"><i class="fas fa-trophy"></i> Acessar Preparatório ENEM</a>
+            <a href="provas.html?tipo=enem" class="btn btn-outline-white btn-lg"><i class="fas fa-file-alt"></i> Provas Anteriores</a>
+          </div>
+        </div>
+        <div class="enem-banner-visual">
+          <div class="enem-big-icon">🏆</div>
+          <div class="enem-floating-badges">
+            <div class="ef-badge">Linguagens<br><small>e Códigos</small></div>
+            <div class="ef-badge">Ciências<br><small>da Natureza</small></div>
+            <div class="ef-badge">Matemática<br><small>e Lógica</small></div>
+            <div class="ef-badge">Ciências<br><small>Humanas</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="section testimonials-section" style="background:var(--gray-100)">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="eyebrow">💬 Depoimentos</div>
+        <h2>O que nossos <span>Alunos</span> dizem</h2>
+        <p>Mais de 480 mil alunos já transformaram seus estudos com o Portal da Educação.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Passei no vestibular da USP graças ao Portal! Os simulados de ENEM são incríveis e os professores explicam muito bem. Recomendo para todos!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#0057D8,#003087)">MA</div>
+            <div>
+              <strong>Maria Aparecida</strong>
+              <span>Aprovada em Medicina – USP</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.1s">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Uso para ajudar meu filho do 7º ano. A organização por série facilita muito! Ele adora as videoaulas de Ciências e já melhorou muito as notas."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#D10000,#ff3333)">JC</div>
+            <div>
+              <strong>João Carlos</strong>
+              <span>Pai de aluno – 7º Ano</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.2s">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"As aulas de Física e Química são as melhores que já vi! Explicações claras, exercícios resolvidos e simulados. Consegui 950 pontos no ENEM!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#9B59B6,#8e44ad)">LS</div>
+            <div>
+              <strong>Lucas Santos</strong>
+              <span>950 pts no ENEM 2024</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal" style="transition-delay:0.3s">
+          <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+          <p>"Sou professora e indico para todos os meus alunos! O conteúdo é atualizado, bem explicado e organizado. Facilita demais meu trabalho em sala."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#1ABC9C,#16a085)">AP</div>
+            <div>
+              <strong>Ana Paula Ferreira</strong>
+              <span>Professora de Biologia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NEWSLETTER ==================== -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-card reveal">
+        <div class="newsletter-content">
+          <h2>📬 Fique por dentro de tudo!</h2>
+          <p>Receba dicas de estudo, novos conteúdos e informações sobre o ENEM direto no seu e-mail. Grátis!</p>
+        </div>
+        <div class="newsletter-form">
+          <div class="newsletter-input-group">
+            <input type="email" placeholder="Seu melhor e-mail..." id="newsletter-email">
+            <button class="btn btn-red" onclick="subscribeNewsletter()">
+              <i class="fas fa-paper-plane"></i> Quero Receber!
+            </button>
+          </div>
+          <small><i class="fas fa-lock"></i> Sem spam. Cancele quando quiser.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/js/all.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Hero search
+    document.getElementById('hero-search').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const q = this.value.trim();
+        if (q) showToast('Buscando: "' + q + '"', 'info');
+      }
+    });
+    document.querySelector('.hero-search-btn').addEventListener('click', function() {
+      const q = document.getElementById('hero-search').value.trim();
+      if (q) showToast('Buscando: "' + q + '"', 'info');
+    });
+
+    // Newsletter
+    function subscribeNewsletter() {
+      const email = document.getElementById('newsletter-email').value.trim();
+      if (!email || !email.includes('@')) {
+        showToast('Por favor, informe um e-mail válido!', 'error');
+        return;
+      }
+      showToast('🎉 Inscrição realizada com sucesso!', 'success');
+      document.getElementById('newsletter-email').value = '';
+    }
+  </script>
+</body>
+</html>

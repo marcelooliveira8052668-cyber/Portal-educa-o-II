@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Séries – Portal da Educação</title>
+  <meta name="description" content="Conteúdo educacional organizado por série. Fundamental I, Fundamental II, Ensino Médio e ENEM.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { padding-top: 70px; }
+
+    /* Filter tabs */
+    .level-tabs {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    .level-tab {
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-full);
+      background: var(--white);
+      border: 2px solid var(--gray-200);
+      color: var(--gray-600);
+      font-family: var(--font-primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .level-tab.active, .level-tab:hover {
+      background: var(--blue-medium);
+      border-color: var(--blue-medium);
+      color: white;
+    }
+
+    /* Level Section */
+    .level-section {
+      margin-bottom: 4rem;
+    }
+    .level-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid var(--gray-200);
+      position: relative;
+    }
+    .level-header::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 80px;
+      height: 3px;
+      background: var(--blue-medium);
+    }
+    .level-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .level-header-info h2 {
+      font-size: 1.6rem;
+      color: var(--black);
+    }
+    .level-header-info p {
+      color: var(--gray-600);
+      font-size: 0.9rem;
+    }
+
+    /* Series grid */
+    .year-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .year-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 2px solid var(--gray-200);
+      text-decoration: none;
+      color: var(--black);
+      transition: all var(--transition-normal);
+      position: relative;
+      overflow: hidden;
+    }
+    .year-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, var(--blue-medium));
+    }
+    .year-card:hover {
+      border-color: var(--blue-medium);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .year-card-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      font-family: var(--font-primary);
+      color: var(--card-accent, var(--blue-medium));
+      opacity: 0.15;
+      position: absolute;
+      top: 0.5rem;
+      right: 1rem;
+      line-height: 1;
+    }
+    .year-card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .year-card-sub {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      margin-bottom: 1.25rem;
+    }
+    .year-card-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .year-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--gray-600);
+    }
+    .year-stat i {
+      color: var(--card-accent, var(--blue-medium));
+      width: 16px;
+      text-align: center;
+    }
+    .year-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--card-accent, var(--blue-medium));
+      font-family: var(--font-primary);
+    }
+
+    /* ENEM special section */
+    .enem-full-card {
+      background: linear-gradient(135deg, #8B0000, #D10000);
+      border-radius: var(--radius-xl);
+      padding: 3rem;
+      color: white;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .enem-full-card h2 { color: white; font-size: 2rem; margin-bottom: 1rem; }
+    .enem-full-card p { color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem; }
+    .enem-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .enem-feature {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      text-align: center;
+    }
+    .enem-feature i { font-size: 1.5rem; margin-bottom: 0.5rem; display: block; }
+    .enem-feature strong { display: block; font-size: 1.2rem; font-family: var(--font-primary); }
+    .enem-feature span { font-size: 0.78rem; opacity: 0.75; }
+
+    @media (max-width: 768px) {
+      .enem-full-card { grid-template-columns: 1fr; }
+      .year-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <i class="fas fa-chevron-right" style="font-size:0.6rem"></i>
+        <span>Séries</span>
+      </div>
+      <h1>📚 Conteúdo por Série</h1>
+      <p>Do 1º ano do Ensino Fundamental ao 3º ano do Ensino Médio e ENEM. Conteúdo específico para cada etapa da sua vida escolar.</p>
+    </div>
+  </section>
+
+  <main style="background:var(--gray-100); padding: 3rem 0;">
+    <div class="container">
+      <!-- Filter tabs -->
+      <div class="level-tabs reveal">
+        <button class="level-tab active" onclick="filterLevel('all', this)">Todos os Níveis</button>
+        <button class="level-tab" onclick="filterLevel('fund1', this)">Fundamental I</button>
+        <button class="level-tab" onclick="filterLevel('fund2', this)">Fundamental II</button>
+        <button class="level-tab" onclick="filterLevel('medio', this)">Ensino Médio</button>
+        <button class="level-tab" onclick="filterLevel('enem', this)">ENEM</button>
+      </div>
+
+      <!-- Fundamental I -->
+      <div class="level-section reveal" id="fundamental1" data-level="fund1">
+        <div class="level-header">
+          <div class="level-icon" style="background:linear-gradient(135deg,#0057D8,#003087)">⭐</div>
+          <div class="level-header-info">
+            <h2>Ensino Fundamental I</h2>
+            <p>1º ao 5º Ano · Ideal para crianças de 6 a 10 anos</p>
+          </div>
+        </div>
+        <div class="year-cards-grid">
+          <a href="materias.html?serie=1ano" class="year-card" style="--card-accent:#0057D8">
+            <div class="year-card-num">1</div>
+            <div class="year-card-title">1º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental I</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 145 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 420 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 6 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=2ano" class="year-card" style="--card-accent:#0057D8">
+            <div class="year-card-num">2</div>
+            <div class="year-card-title">2º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental I</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 162 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 480 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 6 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=3ano" class="year-card" style="--card-accent:#0057D8">
+            <div class="year-card-num">3</div>
+            <div class="year-card-title">3º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental I</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 178 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 520 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 7 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=4ano" class="year-card" style="--card-accent:#0057D8">
+            <div class="year-card-num">4</div>
+            <div class="year-card-title">4º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental I</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 164 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 490 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 7 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=5ano" class="year-card" style="--card-accent:#0057D8">
+            <div class="year-card-num">5</div>
+            <div class="year-card-title">5º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental I</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 171 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 490 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 7 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Fundamental II -->
+      <div class="level-section reveal" id="fundamental2" data-level="fund2">
+        <div class="level-header">
+          <div class="level-icon" style="background:linear-gradient(135deg,#003087,#001a5e)">📖</div>
+          <div class="level-header-info">
+            <h2>Ensino Fundamental II</h2>
+            <p>6º ao 9º Ano · Ideal para jovens de 11 a 14 anos</p>
+          </div>
+        </div>
+        <div class="year-cards-grid">
+          <a href="materias.html?serie=6ano" class="year-card" style="--card-accent:#003087">
+            <div class="year-card-num">6</div>
+            <div class="year-card-title">6º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental II</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 290 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 860 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 9 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=7ano" class="year-card" style="--card-accent:#003087">
+            <div class="year-card-num">7</div>
+            <div class="year-card-title">7º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental II</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 305 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 900 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 9 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=8ano" class="year-card" style="--card-accent:#003087">
+            <div class="year-card-num">8</div>
+            <div class="year-card-title">8º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental II</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 318 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 940 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 10 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=9ano" class="year-card" style="--card-accent:#003087">
+            <div class="year-card-num">9</div>
+            <div class="year-card-title">9º Ano</div>
+            <div class="year-card-sub">Ensino Fundamental II</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 327 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 900 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 10 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Ensino Médio -->
+      <div class="level-section reveal" id="medio" data-level="medio">
+        <div class="level-header">
+          <div class="level-icon" style="background:linear-gradient(135deg,#D10000,#8B0000)">🎓</div>
+          <div class="level-header-info">
+            <h2>Ensino Médio</h2>
+            <p>1º ao 3º Ano · Ideal para jovens de 15 a 17 anos</p>
+          </div>
+        </div>
+        <div class="year-cards-grid">
+          <a href="materias.html?serie=1em" class="year-card" style="--card-accent:#D10000">
+            <div class="year-card-num">1°</div>
+            <div class="year-card-title">1º Ano – EM</div>
+            <div class="year-card-sub">Ensino Médio</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 640 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 1.580 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 13 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=2em" class="year-card" style="--card-accent:#D10000">
+            <div class="year-card-num">2°</div>
+            <div class="year-card-title">2º Ano – EM</div>
+            <div class="year-card-sub">Ensino Médio</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 685 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 1.640 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 13 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+          <a href="materias.html?serie=3em" class="year-card" style="--card-accent:#D10000">
+            <div class="year-card-num">3°</div>
+            <div class="year-card-title">3º Ano – EM</div>
+            <div class="year-card-sub">Ensino Médio</div>
+            <div class="year-card-stats">
+              <div class="year-stat"><i class="fas fa-video"></i> 655 videoaulas</div>
+              <div class="year-stat"><i class="fas fa-pencil-alt"></i> 1.580 exercícios</div>
+              <div class="year-stat"><i class="fas fa-book"></i> 13 matérias</div>
+            </div>
+            <span class="year-card-btn">Acessar <i class="fas fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ENEM -->
+      <div class="level-section reveal" id="enem-section" data-level="enem">
+        <div class="level-header">
+          <div class="level-icon" style="background:linear-gradient(135deg,#F39C12,#E67E22)">🏆</div>
+          <div class="level-header-info">
+            <h2>ENEM – Preparatório Completo</h2>
+            <p>Conteúdo organizado pelas 4 áreas do ENEM + Redação</p>
+          </div>
+        </div>
+        <div class="enem-full-card">
+          <div>
+            <h2>Está preparado para o <strong>ENEM 2025?</strong></h2>
+            <p>Material 100% alinhado com a matriz de referência do ENEM. Videoaulas, exercícios por área de conhecimento, simulados e técnicas de redação.</p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              <a href="enem.html" class="btn btn-red"><i class="fas fa-trophy"></i> Acessar ENEM</a>
+              <a href="provas.html?tipo=enem" class="btn btn-outline-white"><i class="fas fa-file-alt"></i> Provas Anteriores</a>
+            </div>
+          </div>
+          <div class="enem-features">
+            <div class="enem-feature">
+              <i class="fas fa-video"></i>
+              <strong>1.760+</strong>
+              <span>Videoaulas ENEM</span>
+            </div>
+            <div class="enem-feature">
+              <i class="fas fa-clipboard-list"></i>
+              <strong>120+</strong>
+              <span>Simulados</span>
+            </div>
+            <div class="enem-feature">
+              <i class="fas fa-pencil-alt"></i>
+              <strong>4.800+</strong>
+              <span>Exercícios</span>
+            </div>
+            <div class="enem-feature">
+              <i class="fas fa-file-alt"></i>
+              <strong>25+</strong>
+              <span>Provas Anteriores</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/js/all.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function filterLevel(level, btn) {
+      document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.level-section').forEach(section => {
+        if (level === 'all' || section.getAttribute('data-level') === level) {
+          section.style.display = '';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    }
+
+    // Check URL hash for scroll
+    window.addEventListener('load', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const el = document.querySelector(hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 500);
+      }
+    });
+  </script>
+</body>
+</html>

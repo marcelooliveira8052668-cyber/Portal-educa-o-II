@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matérias – Portal da Educação</title>
+  <meta name="description" content="Todas as matérias do Ensino Fundamental ao Médio. Matemática, Português, Física, Química, Biologia e muito mais.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { padding-top: 70px; }
+
+    .subject-detail-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--gray-200);
+      margin-bottom: 2rem;
+      transition: box-shadow var(--transition-normal);
+    }
+    .subject-detail-card:hover { box-shadow: var(--shadow-md); }
+
+    .subject-detail-header {
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .subject-detail-header::after {
+      content: '';
+      position: absolute;
+      right: -50px; top: -50px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .subject-big-icon {
+      width: 72px; height: 72px;
+      border-radius: var(--radius-md);
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+      z-index: 1;
+    }
+    .subject-detail-header-info { z-index: 1; }
+    .subject-detail-header-info h2 {
+      font-size: 1.5rem;
+      color: white;
+      margin-bottom: 0.25rem;
+    }
+    .subject-detail-header-info p {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+    }
+    .subject-detail-header-stats {
+      margin-left: auto;
+      display: flex;
+      gap: 1.5rem;
+      z-index: 1;
+    }
+    .hstat {
+      text-align: center;
+      color: white;
+    }
+    .hstat strong {
+      display: block;
+      font-size: 1.4rem;
+      font-family: var(--font-primary);
+      font-weight: 800;
+    }
+    .hstat span {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .subject-detail-body {
+      padding: 2rem;
+    }
+
+    .subject-topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .topic-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-200);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      color: var(--gray-700);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      text-decoration: none;
+    }
+    .topic-chip:hover {
+      background: var(--blue-very-light);
+      border-color: var(--blue-medium);
+      color: var(--blue-medium);
+    }
+    .topic-chip i {
+      font-size: 0.7rem;
+      color: var(--blue-medium);
+    }
+
+    .subject-detail-footer {
+      padding: 1.25rem 2rem;
+      border-top: 1px solid var(--gray-200);
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      background: var(--gray-100);
+    }
+
+    /* Filter Bar */
+    .materias-filter {
+      background: white;
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .filter-chip-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-chip {
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius-full);
+      background: var(--gray-100);
+      border: 2px solid transparent;
+      color: var(--gray-600);
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: var(--font-primary);
+    }
+    .filter-chip.active, .filter-chip:hover {
+      background: var(--blue-very-light);
+      border-color: var(--blue-medium);
+      color: var(--blue-medium);
+    }
+
+    @media (max-width: 768px) {
+      .subject-detail-header { flex-direction: column; align-items: flex-start; }
+      .subject-detail-header-stats { margin-left: 0; }
+      .subject-topics-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Início</a>
+        <i class="fas fa-chevron-right" style="font-size:0.6rem"></i>
+        <span>Matérias</span>
+      </div>
+      <h1>📝 Todas as Matérias</h1>
+      <p>13 disciplinas completas com conteúdo para todas as séries. Videoaulas, exercícios, resumos e provas.</p>
+    </div>
+  </section>
+
+  <main style="background:var(--gray-100); padding: 3rem 0;">
+    <div class="container">
+
+      <!-- Filter -->
+      <div class="materias-filter reveal">
+        <strong style="font-family:var(--font-primary); font-size:0.85rem; color:var(--gray-700);">Filtrar por série:</strong>
+        <div class="filter-chip-group">
+          <button class="filter-chip active" onclick="filterMateria('all', this)">Todas as Séries</button>
+          <button class="filter-chip" onclick="filterMateria('fundamental1', this)">Fundamental I</button>
+          <button class="filter-chip" onclick="filterMateria('fundamental2', this)">Fundamental II</button>
+          <button class="filter-chip" onclick="filterMateria('medio', this)">Ensino Médio</button>
+          <button class="filter-chip" onclick="filterMateria('enem', this)">ENEM</button>
+        </div>
+      </div>
+
+      <!-- MATEMÁTICA -->
+      <div class="subject-detail-card reveal" id="matematica" data-series="fundamental1,fundamental2,medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#FF6B35,#E55A20)">
+          <div class="subject-big-icon"><i class="fas fa-calculator"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Matemática</h2>
+            <p>Do 1º Ano ao 3º EM + ENEM · 1.200 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>1.200</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>3.400</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>48</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <p style="color:var(--gray-600);margin-bottom:1rem;font-size:0.9rem;">Principais tópicos disponíveis:</p>
+          <div class="subject-topics-grid">
+            <a href="videoaulas.html?materia=mat&topico=numeros" class="topic-chip"><i class="fas fa-play"></i> Números e Operações</a>
+            <a href="videoaulas.html?materia=mat&topico=algebra" class="topic-chip"><i class="fas fa-play"></i> Álgebra e Funções</a>
+            <a href="videoaulas.html?materia=mat&topico=geometria" class="topic-chip"><i class="fas fa-play"></i> Geometria Plana</a>
+            <a href="videoaulas.html?materia=mat&topico=geom3d" class="topic-chip"><i class="fas fa-play"></i> Geometria Espacial</a>
+            <a href="videoaulas.html?materia=mat&topico=trigonometria" class="topic-chip"><i class="fas fa-play"></i> Trigonometria</a>
+            <a href="videoaulas.html?materia=mat&topico=estatistica" class="topic-chip"><i class="fas fa-play"></i> Estatística e Probabilidade</a>
+            <a href="videoaulas.html?materia=mat&topico=matrizes" class="topic-chip"><i class="fas fa-play"></i> Matrizes e Determinantes</a>
+            <a href="videoaulas.html?materia=mat&topico=progressoes" class="topic-chip"><i class="fas fa-play"></i> Progressões (PA e PG)</a>
+            <a href="videoaulas.html?materia=mat&topico=logaritmos" class="topic-chip"><i class="fas fa-play"></i> Logaritmos</a>
+            <a href="videoaulas.html?materia=mat&topico=combinatoria" class="topic-chip"><i class="fas fa-play"></i> Combinatória</a>
+            <a href="videoaulas.html?materia=mat&topico=equacoes" class="topic-chip"><i class="fas fa-play"></i> Equações do 1º e 2º Grau</a>
+            <a href="videoaulas.html?materia=mat&topico=calculos" class="topic-chip"><i class="fas fa-play"></i> Cálculo Diferencial (EM)</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=matematica" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=matematica" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=matematica" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- LÍNGUA PORTUGUESA -->
+      <div class="subject-detail-card reveal" id="portugues" data-series="fundamental1,fundamental2,medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#2ECC71,#1a9a52)">
+          <div class="subject-big-icon"><i class="fas fa-book-open"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Língua Portuguesa</h2>
+            <p>Do 1º Ano ao 3º EM + ENEM · 1.080 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>1.080</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>2.900</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>42</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <p style="color:var(--gray-600);margin-bottom:1rem;font-size:0.9rem;">Principais tópicos disponíveis:</p>
+          <div class="subject-topics-grid">
+            <a href="videoaulas.html?materia=por&topico=ortografia" class="topic-chip"><i class="fas fa-play"></i> Ortografia e Acentuação</a>
+            <a href="videoaulas.html?materia=por&topico=gramatica" class="topic-chip"><i class="fas fa-play"></i> Gramática Normativa</a>
+            <a href="videoaulas.html?materia=por&topico=interpretacao" class="topic-chip"><i class="fas fa-play"></i> Interpretação de Textos</a>
+            <a href="videoaulas.html?materia=por&topico=redacao" class="topic-chip"><i class="fas fa-play"></i> Redação Dissertativa</a>
+            <a href="videoaulas.html?materia=por&topico=figuras" class="topic-chip"><i class="fas fa-play"></i> Figuras de Linguagem</a>
+            <a href="videoaulas.html?materia=por&topico=literatura" class="topic-chip"><i class="fas fa-play"></i> Literatura Brasileira</a>
+            <a href="videoaulas.html?materia=por&topico=sintaxe" class="topic-chip"><i class="fas fa-play"></i> Sintaxe e Análise Sintática</a>
+            <a href="videoaulas.html?materia=por&topico=morfologia" class="topic-chip"><i class="fas fa-play"></i> Morfologia</a>
+            <a href="videoaulas.html?materia=por&topico=semântica" class="topic-chip"><i class="fas fa-play"></i> Semântica e Sinonímia</a>
+            <a href="videoaulas.html?materia=por&topico=generos" class="topic-chip"><i class="fas fa-play"></i> Gêneros Textuais</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=portugues" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=portugues" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=portugues" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- HISTÓRIA -->
+      <div class="subject-detail-card reveal" id="historia" data-series="fundamental1,fundamental2,medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#8B4513,#6b3410)">
+          <div class="subject-big-icon"><i class="fas fa-landmark"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>História</h2>
+            <p>Do 1º Ano ao 3º EM + ENEM · 720 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>720</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>1.900</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>36</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="videoaulas.html?materia=historia&topico=brasil-colonial" class="topic-chip"><i class="fas fa-play"></i> Brasil Colonial</a>
+            <a href="videoaulas.html?materia=historia&topico=independencia" class="topic-chip"><i class="fas fa-play"></i> Independência do Brasil</a>
+            <a href="videoaulas.html?materia=historia&topico=republica" class="topic-chip"><i class="fas fa-play"></i> República no Brasil</a>
+            <a href="videoaulas.html?materia=historia&topico=guerra1" class="topic-chip"><i class="fas fa-play"></i> 1ª Guerra Mundial</a>
+            <a href="videoaulas.html?materia=historia&topico=guerra2" class="topic-chip"><i class="fas fa-play"></i> 2ª Guerra Mundial</a>
+            <a href="videoaulas.html?materia=historia&topico=revolucoes" class="topic-chip"><i class="fas fa-play"></i> Revoltas e Revoluções</a>
+            <a href="videoaulas.html?materia=historia&topico=antiguidade" class="topic-chip"><i class="fas fa-play"></i> Antiguidade Clássica</a>
+            <a href="videoaulas.html?materia=historia&topico=ditadura" class="topic-chip"><i class="fas fa-play"></i> Ditadura Militar</a>
+            <a href="videoaulas.html?materia=historia&topico=globalização" class="topic-chip"><i class="fas fa-play"></i> Globalização</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=historia" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=historia" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=historia" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- GEOGRAFIA -->
+      <div class="subject-detail-card reveal" id="geografia" data-series="fundamental1,fundamental2,medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#27AE60,#1e8449)">
+          <div class="subject-big-icon"><i class="fas fa-globe-americas"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Geografia</h2>
+            <p>Do 1º Ano ao 3º EM + ENEM · 680 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>680</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>1.800</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>32</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="videoaulas.html?materia=geo&topico=cartografia" class="topic-chip"><i class="fas fa-play"></i> Cartografia</a>
+            <a href="videoaulas.html?materia=geo&topico=clima" class="topic-chip"><i class="fas fa-play"></i> Clima e Vegetação</a>
+            <a href="videoaulas.html?materia=geo&topico=brasil" class="topic-chip"><i class="fas fa-play"></i> Geografia do Brasil</a>
+            <a href="videoaulas.html?materia=geo&topico=populacao" class="topic-chip"><i class="fas fa-play"></i> População e Urbanização</a>
+            <a href="videoaulas.html?materia=geo&topico=geopolitica" class="topic-chip"><i class="fas fa-play"></i> Geopolítica</a>
+            <a href="videoaulas.html?materia=geo&topico=relevo" class="topic-chip"><i class="fas fa-play"></i> Relevo e Hidrografia</a>
+            <a href="videoaulas.html?materia=geo&topico=industria" class="topic-chip"><i class="fas fa-play"></i> Industrialização</a>
+            <a href="videoaulas.html?materia=geo&topico=ambiental" class="topic-chip"><i class="fas fa-play"></i> Questões Ambientais</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=geografia" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=geografia" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=geografia" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- CIÊNCIAS -->
+      <div class="subject-detail-card reveal" id="ciencias" data-series="fundamental1,fundamental2">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#3498DB,#2980b9)">
+          <div class="subject-big-icon"><i class="fas fa-flask"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Ciências</h2>
+            <p>Ensino Fundamental · 540 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>540</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>1.400</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>24</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Corpo Humano</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Seres Vivos</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Ecossistemas</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Matéria e Energia</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Sistema Solar</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Reciclagem e Meio Ambiente</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=ciencias" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=ciencias" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+        </div>
+      </div>
+
+      <!-- FÍSICA -->
+      <div class="subject-detail-card reveal" id="fisica" data-series="medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#9B59B6,#7D3C98)">
+          <div class="subject-big-icon"><i class="fas fa-atom"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Física</h2>
+            <p>Ensino Médio + ENEM · 860 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>860</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>2.200</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>38</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Leis de Newton</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Cinemática</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Dinâmica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Termodinâmica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Eletrodinâmica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Eletromagnetismo</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Óptica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Ondas e Som</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Física Moderna</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Gravitação Universal</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=fisica" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=fisica" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=fisica" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- QUÍMICA -->
+      <div class="subject-detail-card reveal" id="quimica" data-series="medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#E74C3C,#C0392B)">
+          <div class="subject-big-icon"><i class="fas fa-vial"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Química</h2>
+            <p>Ensino Médio + ENEM · 780 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>780</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>2.100</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>35</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Tabela Periódica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Ligações Químicas</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Estequiometria</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Reações Químicas</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Soluções e Misturas</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Termoquímica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Eletroquímica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Química Orgânica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Funções Orgânicas</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Equilíbrio Químico</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=quimica" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=quimica" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=quimica" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- BIOLOGIA -->
+      <div class="subject-detail-card reveal" id="biologia" data-series="medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#1ABC9C,#0e8e74)">
+          <div class="subject-big-icon"><i class="fas fa-dna"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Biologia</h2>
+            <p>Ensino Médio + ENEM · 960 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>960</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>2.400</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>40</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Citologia (Células)</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Genética e Hereditariedade</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Evolução das Espécies</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Ecologia</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Botânica</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Zoologia</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Fisiologia Humana</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Fotossíntese</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Reprodução</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Microbiologia</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="videoaulas.html?materia=biologia" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Ver Videoaulas</a>
+          <a href="exercicios.html?materia=biologia" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          <a href="provas.html?materia=biologia" class="btn btn-outline btn-sm"><i class="fas fa-file-alt"></i> Provas</a>
+        </div>
+      </div>
+
+      <!-- INGLÊS -->
+      <div class="subject-detail-card reveal" id="ingles" data-series="fundamental2,medio,enem">
+        <div class="subject-detail-header" style="background:linear-gradient(135deg,#F39C12,#D35400)">
+          <div class="subject-big-icon"><i class="fas fa-language"></i></div>
+          <div class="subject-detail-header-info">
+            <h2>Inglês</h2>
+            <p>Fundamental II ao 3º EM + ENEM · 720 videoaulas disponíveis</p>
+          </div>
+          <div class="subject-detail-header-stats">
+            <div class="hstat"><strong>720</strong><span>Videoaulas</span></div>
+            <div class="hstat"><strong>1.900</strong><span>Exercícios</span></div>
+            <div class="hstat"><strong>28</strong><span>Provas</span></div>
+          </div>
+        </div>
+        <div class="subject-detail-body">
+          <div class="subject-topics-grid">
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Verbs & Tenses</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Reading Comprehension</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Grammar Rules</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Vocabulary Builder</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Listening Skills</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> Writing Skills</a>
+            <a href="#" class="topic-chip"><i class="fas fa-play"></i> ENEM – Inglês</a>
+          </div>
+        </div>
+        <div class="subject-detail-footer">
+          <a href="english.html" class="btn btn-primary btn-sm"><i class="fas fa-globe"></i> Ir para English</a>
+          <a href="exercicios.html?materia=ingles" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+        </div>
+      </div>
+
+      <!-- ARTES, ED. FÍSICA, FILOSOFIA, SOCIOLOGIA (compact cards) -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:0.5rem;">
+        <div class="subject-detail-card reveal" id="artes" data-series="fundamental1,fundamental2,medio">
+          <div class="subject-detail-header" style="background:linear-gradient(135deg,#E91E8C,#c41672)">
+            <div class="subject-big-icon"><i class="fas fa-palette"></i></div>
+            <div class="subject-detail-header-info">
+              <h2>Artes</h2>
+              <p>Fund. ao EM · 320 aulas</p>
+            </div>
+          </div>
+          <div class="subject-detail-footer" style="justify-content:flex-start">
+            <a href="videoaulas.html?materia=artes" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Videoaulas</a>
+            <a href="exercicios.html?materia=artes" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          </div>
+        </div>
+        <div class="subject-detail-card reveal" id="ed-fisica" data-series="fundamental1,fundamental2,medio">
+          <div class="subject-detail-header" style="background:linear-gradient(135deg,#FF5722,#e64a19)">
+            <div class="subject-big-icon"><i class="fas fa-running"></i></div>
+            <div class="subject-detail-header-info">
+              <h2>Educação Física</h2>
+              <p>Fund. ao EM · 280 aulas</p>
+            </div>
+          </div>
+          <div class="subject-detail-footer" style="justify-content:flex-start">
+            <a href="videoaulas.html?materia=edfisica" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Videoaulas</a>
+            <a href="exercicios.html?materia=edfisica" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          </div>
+        </div>
+        <div class="subject-detail-card reveal" id="filosofia" data-series="medio,enem">
+          <div class="subject-detail-header" style="background:linear-gradient(135deg,#607D8B,#455A64)">
+            <div class="subject-big-icon"><i class="fas fa-brain"></i></div>
+            <div class="subject-detail-header-info">
+              <h2>Filosofia</h2>
+              <p>Ensino Médio + ENEM · 340 aulas</p>
+            </div>
+          </div>
+          <div class="subject-detail-footer" style="justify-content:flex-start">
+            <a href="videoaulas.html?materia=filosofia" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Videoaulas</a>
+            <a href="exercicios.html?materia=filosofia" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          </div>
+        </div>
+        <div class="subject-detail-card reveal" id="sociologia" data-series="medio,enem">
+          <div class="subject-detail-header" style="background:linear-gradient(135deg,#795548,#5d4037)">
+            <div class="subject-big-icon"><i class="fas fa-users"></i></div>
+            <div class="subject-detail-header-info">
+              <h2>Sociologia</h2>
+              <p>Ensino Médio + ENEM · 310 aulas</p>
+            </div>
+          </div>
+          <div class="subject-detail-footer" style="justify-content:flex-start">
+            <a href="videoaulas.html?materia=sociologia" class="btn btn-primary btn-sm"><i class="fas fa-video"></i> Videoaulas</a>
+            <a href="exercicios.html?materia=sociologia" class="btn btn-outline btn-sm"><i class="fas fa-pencil-alt"></i> Exercícios</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/js/all.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function filterMateria(serie, btn) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.subject-detail-card').forEach(card => {
+        if (serie === 'all') {
+          card.style.display = '';
+        } else {
+          const cardSeries = card.getAttribute('data-series') || '';
+          card.style.display = cardSeries.includes(serie) ? '' : 'none';
+        }
+      });
+    }
+
+    // URL hash scroll
+    window.addEventListener('load', () => {
+      const hash = window.location.hash;
+      if (hash) {
+        const el = document.querySelector(hash);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 500);
+      }
+    });
+  </script>
+</body>
+</html>
